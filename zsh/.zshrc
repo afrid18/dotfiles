@@ -1,13 +1,6 @@
 # AUTO COMPLETE FOR SMALL CASE
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-# autoload to load the completion scripts
-autoload -U compinit
-compinit
-
-# Set the ZDOTDIR to the home directory
-export ZDOTDIR="${HOME}"
-
 # Clone antidote if necessary.
 [[ -e ${ZDOTDIR:-~}/.antidote ]] ||
   git clone https://github.com/mattmc3/antidote.git ${ZDOTDIR:-~}/.antidote
@@ -30,6 +23,11 @@ antidote bundle ohmyzsh/ohmyzsh path:plugins/git
 antidote bundle ohmyzsh/ohmyzsh path:plugins/docker
 antidote bundle ohmyzsh/ohmyzsh path:plugins/docker-compose
 antidote bundle ohmyzsh/ohmyzsh path:plugins/kubectl
+antidote bundle ohmyzsh/ohmyzsh path:plugins/brew
+
+# autoload to load the completion scripts
+autoload -U compinit
+compinit
 
 # hashes of the frequently used directories
 hash -d codedir='/Users/imamkhaja/practice'
@@ -54,7 +52,7 @@ alias tmux='tmux -2'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
-alias saymyname="echo $USERNAME"
+alias saymyname='echo $USERNAME'
 alias gcc=gcc-13
 alias g++=g++-13
 alias grep='grep --color=auto'
@@ -68,7 +66,7 @@ alias vim=nvim
 
 #################### BIND KEYS
 bindkey -v # Enter into vim mode
-bindkey "^B" history-incremental-pattern-search-backward # Just click ctrl + r to enter into incremental search
+bindkey "^R" history-incremental-pattern-search-backward # Just click ctrl + r to enter into incremental search
 
 # Vim mode search in normal mode
 bindkey -M vicmd '/' history-incremental-pattern-search-backward # Pattern based incremental backward search in vim mode
@@ -95,13 +93,13 @@ export PATH=~/bin:$PATH
 # Adding go path
 export GOPATH=~/go
 export GOBIN=~/go/bin
-export PATH=$GOPATH:$GOBIN:$PATH 
+export PATH=$GOBIN:$PATH
 
 export PATH=/Users/imamkhaja/.gem/ruby/2.1.0:$PATH                    # Ruby gems path
 export PATH=/Users/imamkhaja/.local/share/gem/ruby/3.1.0:$PATH        # Ruby gems path
 export PATH=/opt/homebrew/Cellar/ruby/3.1.1/lib/ruby/gems/3.1.0:$PATH # Ruby gems path
 
-export TERM=xterm-256color
+[[ -z "$TERM" ]] && export TERM=xterm-256color
 
 # A CUSTOM FUNCTION TO DISPLAY ALL THE COLORS AVAILABLE
 disco() {
@@ -113,13 +111,12 @@ disco() {
 
 # A custom function to get weather
 weather() {
-  local place="$1"
   if [[ -z "$1" ]]; then
     echo "no args provided. Please give a Place!"
     return 1
   fi
   local base_string="wttr.in/$1"
-  curl $base_string
+  curl "$base_string"
 }
 
 # Copy present dir
